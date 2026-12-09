@@ -1,6 +1,7 @@
 package com.example.stock;
 
 import java.nio.file.Path;
+import com.example.stock.cli.App;
 
 public class Main {
 
@@ -38,8 +39,10 @@ public class Main {
             }
         }
 
-        System.out.println("Stock control started. Data directory: "
-                + Path.of(dataDir).toAbsolutePath());
+        System.out.println("Data directory: " + Path.of(dataDir).toAbsolutePath());
+        // TODO: remove this note when file storage is added
+        System.out.println("(Records are kept in memory only for now; file storage comes next.)");
+        App.createShell(System.in, System.out, System.err).run();
         return 0;
     }
 
