@@ -1,24 +1,18 @@
 package com.example.stock;
 
-import java.time.LocalDateTime;
-import java.util.List;
+import static org.junit.jupiter.api.Assertions.*;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
-import com.example.stock.model.MovementType;
-import com.example.stock.model.Product;
-import com.example.stock.model.StockMovement;
-import com.example.stock.model.Supplier;
+import com.example.stock.model.*;
 import com.example.stock.repo.InMemoryRepository;
 import com.example.stock.repo.Repository;
 import com.example.stock.service.BusinessRuleException;
 import com.example.stock.service.ProductService;
 import com.example.stock.service.SupplierService;
 import com.example.stock.util.IdGenerator;
+import java.time.LocalDateTime;
+import java.util.List;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 class CatalogServiceTest {
 

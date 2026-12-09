@@ -1,13 +1,12 @@
 package com.example.stock.service;
 
-import java.util.Comparator;
-import java.util.List;
-import java.util.Optional;
-
 import com.example.stock.model.Product;
 import com.example.stock.model.Supplier;
 import com.example.stock.repo.Repository;
 import com.example.stock.util.IdGenerator;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Optional;
 
 public class SupplierService {
 
