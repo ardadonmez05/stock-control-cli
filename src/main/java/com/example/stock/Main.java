@@ -1,14 +1,14 @@
 package com.example.stock;
 
 import java.nio.file.Path;
-import com.example.stock.cli.App;
 
+import com.example.stock.cli.App;
 public class Main {
 
     static final String VERSION = "1.0.0-SNAPSHOT";
 
     public static void main(String[] args) {
-        System.exit(run(args));
+        System.exit(run(args));  //Logic is in run(args), returns an exit code.
     }
 
     static int run(String[] args) {
@@ -40,7 +40,6 @@ public class Main {
         }
 
         System.out.println("Data directory: " + Path.of(dataDir).toAbsolutePath());
-        // TODO: remove this note when file storage is added
         System.out.println("(Records are kept in memory only for now; file storage comes next.)");
         App.createShell(System.in, System.out, System.err).run();
         return 0;

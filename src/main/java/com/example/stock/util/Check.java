@@ -26,8 +26,8 @@ public final class Check {
     }
 
     public static double nonNegative(double value, String field) {
-        if (value < 0) {
-            throw new IllegalArgumentException(field + " must not be negative");
+        if (!Double.isFinite(value) || value < 0) {
+            throw new IllegalArgumentException(field + " must be a number that is not negative");
         }
         return value;
     }
