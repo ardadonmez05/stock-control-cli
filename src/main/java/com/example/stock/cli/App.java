@@ -3,6 +3,7 @@ package com.example.stock.cli;
 import java.io.InputStream;
 import java.io.PrintStream;
 import java.nio.file.Path;
+import java.time.Duration;
 import java.util.function.ToIntFunction;
 
 import com.example.stock.model.Product;
@@ -14,6 +15,7 @@ import com.example.stock.service.ProductService;
 import com.example.stock.service.ReportService;
 import com.example.stock.service.StockService;
 import com.example.stock.service.SupplierService;
+import com.example.stock.storage.AutoSaver;
 import com.example.stock.storage.FileStorage;
 import com.example.stock.storage.StorageException;
 import com.example.stock.util.IdGenerator;
@@ -34,7 +36,9 @@ public final class App {
             return 1;
         }
 
-        createShell(storage.suppliers(), storage.products(), storage.movements(), in, out, err).run();
+        try (AutoSaver ignored = new AutoSaver(storage::flush, Duration.ofSeconds(60), err)) {
+            createShell(storage.suppliers(), storage.products(), storage.movements(), in, out, err).run();
+        }
 
         try {
             storage.flush();
