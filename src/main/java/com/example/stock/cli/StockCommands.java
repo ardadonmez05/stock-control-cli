@@ -1,4 +1,10 @@
 package com.example.stock.cli;
+import java.io.IOException;
+import java.nio.file.Path;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 
 import com.example.stock.model.Product;
 import com.example.stock.model.StockMovement;
@@ -8,9 +14,9 @@ import com.example.stock.service.ProductService;
 import com.example.stock.service.ReportService;
 import com.example.stock.service.StockService;
 import com.example.stock.service.SupplierService;
-import java.time.temporal.ChronoUnit;
-import java.util.List;
-import java.util.Locale;
+import com.example.stock.storage.Codecs;
+import com.example.stock.storage.Csv;
+import com.example.stock.storage.SafeFileWriter;
 
 public class StockCommands {
 
@@ -167,6 +173,22 @@ public class StockCommands {
                         m.totalOut()))
                 .toList();
         return lines(rows, "No stock-out movements yet.");
+    
+        }
+    @Command(name = "report export-low-stock", usage = "--file <path>",
+            description = "Write the low-stock report to a CSV file")
+    String reportExportLowStock(Args a) {
+        Path file = Path.of(a.required("file"));
+        List<Product> low = reports.lowStock(products.list());
+        List<String> lines = new ArrayList<>();
+        lines.add(Csv.format(Codecs.PRODUCT.header()));
+        low.forEach(p -> lines.add(Csv.format(Codecs.PRODUCT.encode(p))));
+        try {
+            SafeFileWriter.writeLines(file, lines);
+        } catch (IOException e) {
+            throw new BusinessRuleException("Cannot write " + file + ": " + e.getMessage());
+        }
+        return low.size() + " product(s) exported to " + file.toAbsolutePath().normalize();
     }
 
     // ---------- helpers ----------

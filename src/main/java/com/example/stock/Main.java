@@ -39,10 +39,9 @@ public class Main {
             }
         }
 
-        System.out.println("Data directory: " + Path.of(dataDir).toAbsolutePath());
-        System.out.println("(Records are kept in memory only for now; file storage comes next.)");
-        App.createShell(System.in, System.out, System.err).run();
-        return 0;
+        Path dir = Path.of(dataDir).toAbsolutePath().normalize();
+        System.out.println("Data directory: " + dir);
+        return App.run(dir, System.in, System.out, System.err);
     }
 
     static String usage() {
